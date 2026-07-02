@@ -2,11 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ProductController;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [PublicController::class, 'home'])->name('home');
 
-Route::post('/products/create', [PublicController::class, 'create'])->name('products.create'); 
+Route::post('/products/store', [ProductController::class, 'store'])->name('products.store'); 
 
-Route::get('/products/index', [PublicController::class, 'index'])->name('products.index');
+Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
+
+Route::get('/products/index', [ProductController::class, 'index'])->name('products.index');
